@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kiều Anh</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; overflow:hidden; color:#eaf8ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: radial-gradient(circle at 50% 15%, #8edcff 0, #369bdc 34%, #12518f 72%, #071d43 100%);
+    display:grid; place-items:center;
+  }
+  .stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8;animation:twinkle 2s infinite alternate}
+  @keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+  .card{
+    width:min(90vw,650px); padding:28px 24px 30px; position:relative; z-index:2;
+    border:1px solid rgba(206,244,255,.65); border-radius:24px;
+    background:rgba(5,38,79,.58); backdrop-filter:blur(12px);
+    box-shadow:0 0 35px rgba(125,218,255,.35), inset 0 0 24px rgba(124,211,255,.09);
+  }
+  .top{display:flex;justify-content:space-between;gap:12px;color:#aeeaff;font-size:12px;margin-bottom:22px}
+  .dots{letter-spacing:5px;color:#d9f6ff}
+  h1{font-family:system-ui,sans-serif;text-align:center;font-size:clamp(28px,7vw,48px);line-height:1.1;margin:8px 0 6px;color:#fff;text-shadow:0 0 12px #70d8ff,0 0 28px #279ee8}
+  .sub{text-align:center;color:#bceeff;font-size:13px;margin-bottom:25px}
+  .terminal{border:1px solid rgba(145,222,255,.45);background:rgba(0,13,35,.55);border-radius:14px;padding:18px;min-height:190px;line-height:1.8;font-size:clamp(12px,3vw,14px);color:#d9f6ff;white-space:pre-wrap}
+  .prompt{color:#75dcff}.pink{color:#ffe3ff}.green{color:#b6ffd9}
+  .cursor{display:inline-block;width:8px;height:16px;background:#b9f0ff;vertical-align:middle;animation:blink .8s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .wish{opacity:0;transform:translateY(10px);text-align:center;margin-top:22px;font-family:system-ui,sans-serif;font-size:clamp(16px,4vw,21px);line-height:1.55;color:#fff;transition:all 1s ease;text-shadow:0 0 12px #6dd7ff}
+  .wish.show{opacity:1;transform:translateY(0)}
+  .signature{text-align:center;color:#aeeaff;font-size:11px;margin-top:22px}
+  .heart{position:absolute;bottom:-30px;color:#c5f1ff;text-shadow:0 0 12px #fff;animation:float 7s linear forwards}
+  @keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  button{display:block;margin:20px auto 0;border:1px solid #bdeeff;border-radius:30px;padding:10px 20px;color:#06345d;background:linear-gradient(90deg,#d9f7ff,#80d9ff);font-weight:700;cursor:pointer;box-shadow:0 0 18px #65caff}
+  @media(max-width:420px){.card{padding:22px 16px}.terminal{min-height:180px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+<main class="card">
+  <div class="top"><span>● SYSTEM MESSAGE</span><span class="dots">● ● ●</span></div>
+  <h1>HAPPY BIRTHDAY</h1>
+  <div class="sub">✦ A little surprise for Kiều Anh ✦</div>
+  <div class="terminal"><span class="prompt">guest@birthday:~$</span> <span id="typed"></span><span class="cursor"></span></div>
+  <div class="wish" id="wish">🎂 Chúc Kiều Anh sinh nhật vui vẻ!<br>Tuổi mới luôn rạng rỡ, bình an, gặp thật nhiều may mắn và có thật nhiều điều đáng nhớ. Mong mọi ước mơ của Kiều Anh đều dần trở thành hiện thực! 💙✨</div>
+  <div class="signature">/* made with love &amp; sky-blue magic */</div>
+  <button onclick="replay()">▶ Chạy lại lời chúc</button>
+</main>
+<script>
+const starBox=document.getElementById('stars');
+for(let i=0;i<65;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';starBox.appendChild(s)}
+const lines=[
+'const birthdayGirl = "Kiều Anh";',
+'const today = "a special day";',
+'console.log("Loading happiness...");',
+'',
+'✨ Sending love, laughter & blue skies...',
+'🎁 Preparing a year full of beautiful moments...',
+'',
+'status = "HAPPY BIRTHDAY, KIỀU ANH!";'
+];
+let timer; 
+function replay(){
+ clearInterval(timer); let out=document.getElementById('typed'), wish=document.getElementById('wish');
+ out.textContent=''; wish.classList.remove('show');
+ let full=lines.join('\n'), i=0;
+ timer=setInterval(()=>{out.textContent=full.slice(0,i++);if(i>full.length){clearInterval(timer);setTimeout(()=>wish.classList.add('show'),500);}},32);
+}
+function heart(){let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✦','💙'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(5+Math.random()*4)+'s';document.getElementById('hearts').appendChild(h);setTimeout(()=>h.remove(),9500)}
+setInterval(heart,550); replay();
+</script>
+</body>
+</html>
